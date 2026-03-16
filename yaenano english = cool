@@ -1,0 +1,95 @@
+-- Admin Panel Script with Toggle (LocalScript)
+-- Place this in StarterPlayerScripts or StarterGui
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local playerSpeed = player.Character and player.Character:WaitForChild("Humanoid").WalkSpeed or 16
+
+-- Create ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "AdminPanelGUI"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = player:WaitForChild("PlayerGui")
+
+-- Toggle Button (always visible)
+local toggleBtn = Instance.new("TextButton")
+toggleBtn.Size = UDim2.new(0, 120, 0, 40)
+toggleBtn.Position = UDim2.new(0, 20, 0, 20)
+toggleBtn.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+toggleBtn.Text = "Admin Panel"
+toggleBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+toggleBtn.Parent = screenGui
+
+-- Main Panel
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 250, 0, 180)
+mainFrame.Position = UDim2.new(0.5, -125, 0.5, -90)
+mainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+mainFrame.BorderSizePixel = 0
+mainFrame.Parent = screenGui
+mainFrame.Visible = false -- starts hidden
+mainFrame.Active = true
+mainFrame.Draggable = true
+
+-- Title
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 40)
+title.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+title.BorderSizePixel = 0
+title.Text = "Admin Panel"
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.Font = Enum.Font.SourceSansBold
+title.TextScaled = true
+title.Parent = mainFrame
+
+-- Speed Label
+local speedLabel = Instance.new("TextLabel")
+speedLabel.Size = UDim2.new(1, 0, 0, 30)
+speedLabel.Position = UDim2.new(0, 0, 0, 50)
+speedLabel.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+speedLabel.BorderSizePixel = 0
+speedLabel.Text = "Current Speed: " .. tostring(playerSpeed)
+speedLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+speedLabel.TextScaled = true
+speedLabel.Parent = mainFrame
+
+-- Increase Button
+local increaseBtn = Instance.new("TextButton")
+increaseBtn.Size = UDim2.new(0.5, -5, 0, 40)
+increaseBtn.Position = UDim2.new(0, 0, 0, 90)
+increaseBtn.BackgroundColor3 = Color3.fromRGB(0, 170, 0)
+increaseBtn.BorderSizePixel = 0
+increaseBtn.Text = "+10 Speed"
+increaseBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+increaseBtn.Parent = mainFrame
+
+increaseBtn.MouseButton1Click:Connect(function()
+    if player.Character and player.Character:FindFirstChild("Humanoid") then
+        local humanoid = player.Character.Humanoid
+        humanoid.WalkSpeed = humanoid.WalkSpeed + 10
+        speedLabel.Text = "Current Speed: " .. tostring(humanoid.WalkSpeed)
+    end
+end)
+
+-- Decrease Button
+local decreaseBtn = Instance.new("TextButton")
+decreaseBtn.Size = UDim2.new(0.5, -5, 0, 40)
+decreaseBtn.Position = UDim2.new(0.5, 5, 0, 90)
+decreaseBtn.BackgroundColor3 = Color3.fromRGB(170, 0, 0)
+decreaseBtn.BorderSizePixel = 0
+decreaseBtn.Text = "-10 Speed"
+decreaseBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+decreaseBtn.Parent = mainFrame
+
+decreaseBtn.MouseButton1Click:Connect(function()
+    if player.Character and player.Character:FindFirstChild("Humanoid") then
+        local humanoid = player.Character.Humanoid
+        humanoid.WalkSpeed = math.max(0, humanoid.WalkSpeed - 10)
+        speedLabel.Text = "Current Speed: " .. tostring(humanoid.WalkSpeed)
+    end
+end)
+
+-- Toggle Panel Visibility
+toggleBtn.MouseButton1Click:Connect(function()
+    mainFrame.Visible = not mainFrame.Visible
+end)
